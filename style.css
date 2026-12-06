@@ -1,0 +1,47 @@
+*{box-sizing:border-box}body{margin:0;background:#080d17;color:#e8eef8;font:14px Inter,Segoe UI,Arial,sans-serif}.top{height:70px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;background:#0d1523;border-bottom:1px solid #202d40;gap:18px}.brand{font-size:16px;letter-spacing:1px}.brand b{color:#9db4d5}.logo{color:#39d98a;margin-right:9px}.status{color:#9eacc0;font-size:12px}.status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5a63b;margin-right:8px}.status i.on{background:#2bd68b}.tools{display:flex;gap:9px}select,input{background:#111d2e;border:1px solid #2a3b52;color:#e8eef8;padding:10px;border-radius:7px}main{max-width:1600px;margin:auto;padding:20px}.market{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}.market>div,.chart-card,.panel,.box{background:#0d1523;border:1px solid #202d40;border-radius:10px}.market>div{padding:14px 16px}.market small,.metric small,.levels small,.calc-grid label{display:block;color:#8495ad;font-size:10px;letter-spacing:1px;margin-bottom:8px}.market strong{font-size:19px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}.chart-card{padding:15px;min-width:0}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.chart-head h2{margin:0 0 5px;font-size:17px}.muted{color:#7f91aa;font-size:11px}.legend{display:flex;gap:12px;font-size:10px;flex-wrap:wrap}.green{color:#27d995!important}.red{color:#ff6577!important}.blue{color:#55a9ff!important}.purple{color:#b18cff!important}.yellow{color:#f4ca55!important}#chart{height:520px;width:100%}.chart-foot{display:flex;justify-content:space-between;color:#71839c;font-size:10px;padding-top:10px}.panel{padding:17px}.panel-top{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:13px;letter-spacing:1px}.pill{padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800}.pill.wait{background:#40351e;color:#f4ca55}.pill.long{background:#123e34;color:#36e3a0}.pill.short{background:#481f2a;color:#ff7181}.metric{padding:14px 0;border-bottom:1px solid #1d2a3c}.metric strong{font-size:20px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:16px 0}.levels b{font-size:14px}.levels div:first-child{grid-column:span 2}.reason{color:#9aabc1;line-height:1.5;font-size:12px;min-height:45px}button{width:100%;border:0;border-radius:7px;background:#2479e8;color:white;padding:11px;font-weight:700;cursor:pointer}button:hover{background:#3989f2}.disclaimer{font-size:10px;color:#71839c;line-height:1.5;margin-bottom:0}.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.box{padding:17px}.box h3{font-size:12px;letter-spacing:1px;margin:0 0 16px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;color:#a9b8ca;font-size:12px}.check:before{content:'●';color:#f0bd4b;margin-right:7px}.check.pass:before{color:#2bd68b}.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.calc-grid input{width:100%;margin-top:7px}.calc-results{display:flex;justify-content:space-between;gap:10px;margin:17px 0;color:#8fa1b8;font-size:11px}.calc-results b{display:block;color:#e8eef8;font-size:14px;margin-top:6px}@media(max-width:950px){.layout{grid-template-columns:1fr}.market{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.top{height:auto;padding:15px;flex-wrap:wrap}#chart{height:420px}}@media(max-width:560px){main{padding:10px}.chart-head{align-items:flex-start;flex-direction:column}.legend{gap:8px}.market strong{font-size:15px}.checks{grid-template-columns:1fr}.calc-results{flex-wrap:wrap}}
+
+#setupStatus{padding:9px 10px;border:1px solid #26364b;border-radius:7px;background:#101c2d;margin-top:10px}.levels b{overflow-wrap:anywhere}
+
+/* Searchable market picker and trade holding countdown */
+#marketSearch{width:210px;min-width:160px} .timer-card{margin:12px 0;padding:12px;border:1px solid #26364b;border-radius:8px;background:#101c2d;display:flex;align-items:center;justify-content:space-between;gap:8px}.timer-card small{display:block;color:#8495ad;font-size:10px;letter-spacing:1px;margin-bottom:5px}.countdown{font-size:26px;font-weight:800;letter-spacing:1px;color:#f4ca55;font-variant-numeric:tabular-nums}.timer-card .muted{max-width:120px;text-align:right;line-height:1.4}@media(max-width:700px){#marketSearch{width:100%}.tools{width:100%;flex-wrap:wrap}.tools select{flex:1;min-width:130px}}
+
+.chart-actions{display:flex;align-items:center;gap:12px;justify-content:flex-end;flex-wrap:wrap}.chart-actions .secondary{width:auto;padding:8px 11px;background:#1a2a40;border:1px solid #344963;color:#dbe7f7;font-size:11px}.chart-actions .secondary:hover{background:#263c59}
+
+.local-clock{color:#e8eef8;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}.local-clock small{display:block;color:#7f91aa;font-size:10px;margin-top:3px}@media(max-width:950px){.local-clock{margin-left:auto}}
+
+#tradeResultDetails{display:block;line-height:1.45;margin-top:5px;font-size:11px}
+#tradeResult{font-variant-numeric:tabular-nums}
+
+
+/* TradingView-style chart drawing toolbar and overlay */
+.chart-layout{display:grid;grid-template-columns:88px minmax(0,1fr);gap:9px;align-items:stretch}
+.drawing-toolbar{background:#0a1220;border:1px solid #26364b;border-radius:8px;padding:8px 6px;display:flex;flex-direction:column;gap:6px;min-height:520px}
+.drawing-toolbar-title{text-align:center;color:#72849c;font-size:9px;letter-spacing:1.2px;padding:3px 0 6px;border-bottom:1px solid #1c2a3d;margin-bottom:2px}
+.draw-tool{width:100%;min-height:43px;padding:5px 2px;background:transparent;border:1px solid transparent;border-radius:6px;color:#aebdd0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:19px;line-height:1;}
+.draw-tool span{font-size:9px;font-weight:500;color:#8fa1b8}
+.draw-tool:hover{background:#17283e;border-color:#304761}
+.draw-tool.active{background:#18365a;border-color:#3d79b8;color:#fff}
+.draw-tool.utility{font-size:17px}
+.draw-separator{height:1px;background:#26364b;margin:3px 2px}
+#drawHint{font-size:9px;line-height:1.35;text-align:center;color:#71839c;margin-top:auto;padding:5px 1px}
+.chart-stage{position:relative;min-width:0;min-height:520px}
+#chart{height:520px;width:100%}
+.drawing-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:5}
+.drawing-overlay.drawing-active{pointer-events:auto;cursor:crosshair;touch-action:none}
+.drawing-overlay line{vector-effect:non-scaling-stroke;stroke-width:1.7;stroke-linecap:round;pointer-events:stroke}
+.drawing-overlay line.horizontal{stroke:#e8c65a;stroke-dasharray:7 4}
+.drawing-overlay line.vertical{stroke:#54b8ff;stroke-dasharray:5 4}
+.drawing-overlay line.trend{stroke:#35d69a;stroke-width:2}
+.drawing-overlay line.preview{stroke-dasharray:4 4;opacity:.75}
+@media(max-width:700px){.chart-layout{grid-template-columns:64px minmax(0,1fr);gap:5px}.drawing-toolbar{padding:6px 3px;min-height:420px}.draw-tool{min-height:40px}.chart-stage,#chart{min-height:420px;height:420px}}
+
+
+/* Price-level countdown: time only, coloured by live price vs previous candle close */
+.candle-countdown-badge{position:absolute;right:72px;top:18px;z-index:8;display:flex;align-items:center;justify-content:center;padding:5px 8px;border:1px solid #3a536d;border-radius:5px;background:rgba(13,21,35,.94);box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:48px}
+.candle-countdown-badge strong{font-size:12px;line-height:1;color:#27d995;font-weight:800}
+.candle-countdown-badge.direction-up{border-color:rgba(39,217,149,.65)}
+.candle-countdown-badge.direction-up strong{color:#27d995}
+.candle-countdown-badge.direction-down{border-color:rgba(255,101,119,.7)}
+.candle-countdown-badge.direction-down strong{color:#ff6577}
+.candle-countdown-badge.direction-flat{border-color:#718096}
+.candle-countdown-badge.direction-flat strong{color:#c0cad8}

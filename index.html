@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Market Setup Terminal</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◆</span> MULTI-MARKET <b>SETUP TERMINAL</b></div>
+  <div class="status"><i id="dot"></i><span id="connection">Connecting to market data…</span></div>
+  <div class="local-clock"><span id="localClock">--:--:--</span><small> Sri Lanka time · UTC+05:30</small></div>
+  <div class="tools">
+    <input id="marketSearch" type="search" list="marketOptions" placeholder="Search market (e.g. EURUSD, USDJPY, BTCUSDT)" autocomplete="off" aria-label="Search market">
+    <datalist id="marketOptions"></datalist>
+    <select id="symbol">
+      <option value="XAUUSD">XAUUSD · Gold</option><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option>
+      <option>XRPUSDT</option><option>DOGEUSDT</option><option>ADAUSDT</option><option>LINKUSDT</option><option>SUIUSDT</option>
+    </select>
+    <select id="interval"><option value="1m">1m</option><option value="5m" selected>5m</option><option value="15m">15m</option><option value="30m">30m</option><option value="1h">1h</option><option value="4h">4h</option><option value="1d">1D</option></select>
+  </div>
+</header>
+<main>
+  <section class="market">
+    <div><small>LAST PRICE</small><strong id="price">—</strong></div>
+    <div><small>24H CHANGE</small><strong id="change">—</strong></div>
+    <div><small>24H HIGH</small><strong id="high">—</strong></div>
+    <div><small>24H LOW</small><strong id="low">—</strong></div>
+    <div><small>24H VOLUME</small><strong id="volume">—</strong></div>
+  </section>
+  <section class="layout">
+    <div class="chart-card">
+      <div class="chart-head"><div><h2 id="chartTitle">BTCUSDT · 5m</h2><span class="muted">Live market candles · Forex / Binance Futures / Hyperliquid Gold</span></div>
+        <div class="chart-actions"><button id="resetChart" type="button" class="secondary">Reset Chart View</button><div class="legend"><span class="green">● Entry</span><span class="red">● Stop loss</span><span class="blue">● TP1</span><span class="purple">● TP2</span><span class="yellow">● TP3</span></div></div>
+      </div>
+      <div class="chart-layout">
+        <div class="drawing-toolbar" aria-label="Chart drawing tools">
+          <div class="drawing-toolbar-title">DRAW</div>
+          <button type="button" class="draw-tool active" data-tool="cursor" title="Cursor / chart navigation">↖<span>Cursor</span></button>
+          <button type="button" class="draw-tool" data-tool="horizontal" title="Draw horizontal price line">━<span>Horizontal</span></button>
+          <button type="button" class="draw-tool" data-tool="vertical" title="Draw vertical time line">┃<span>Vertical</span></button>
+          <button type="button" class="draw-tool" data-tool="trend" title="Draw trendline by dragging">／<span>Trendline</span></button>
+          <div class="draw-separator"></div>
+          <button type="button" class="draw-tool utility" id="undoDrawing" title="Undo last drawing">↶<span>Undo</span></button>
+          <button type="button" class="draw-tool utility" id="clearDrawings" title="Remove all drawings">⌫<span>Clear</span></button>
+          <small id="drawHint">Select a tool to draw</small>
+        </div>
+        <div class="chart-stage">
+          <div id="chart"></div>
+          <svg id="drawingOverlay" class="drawing-overlay" aria-label="Chart drawings"></svg>
+          <div id="candleCountdownBadge" class="candle-countdown-badge" aria-live="off" title="Time remaining in the current candle">
+            <strong id="candleCountdown">--:--</strong>
+          </div>
+        </div>
+      </div>
+      <div class="chart-foot"><span id="lastUpdate">Waiting for market data…</span><span>Indicators: EMA 9 / 21 / 50</span></div>
+    </div>
+    <aside class="panel">
+      <div class="panel-top"><h2>TRADE SETUP</h2><span id="signal" class="pill wait">WAIT</span></div>
+      <div class="metric"><small>Current market price</small><strong id="current">—</strong></div>
+      <div class="levels">
+        <div><small>ENTRY ZONE</small><b id="entry">—</b></div>
+        <div><small>STOP LOSS</small><b class="red" id="sl">—</b></div>
+        <div><small>TAKE PROFIT 1</small><b class="blue" id="tp1">—</b></div>
+        <div><small>TAKE PROFIT 2</small><b class="purple" id="tp2">—</b></div>
+        <div><small>TAKE PROFIT 3</small><b class="yellow" id="tp3">—</b></div>
+      </div>
+      <div class="metric"><small>Risk : Reward (to TP1)</small><strong id="rr">—</strong></div>
+      <div class="metric"><small>ENTRY STATUS</small><strong id="entryStatus">Waiting for entry</strong><span id="timerStatus" class="muted">No trade starts before price reaches the entry level.</span></div>
+      <div class="metric"><small>SIMULATED PROFIT / LOSS</small><strong id="tradeResult">—</strong><span id="tradeResultDetails" class="muted">Result is calculated when SL or TP1 is reached.</span></div>
+      <div class="metric"><small>Signal conditions</small><strong id="confidence">—</strong></div>
+      <p id="reason" class="reason">Waiting for sufficient candle data.</p>
+      <button id="refresh">Recalculate Setup</button>
+      <p id="setupStatus" class="reason">Automatic analysis runs on market load and each new completed candle. Use Recalculate Setup for a manual refresh.</p>
+      <p class="disclaimer">Paper simulation only. The dashboard waits for the selected entry trigger, then monitors SL and TP1 without a time limit. No orders are placed. Signals and targets are estimates, not guaranteed results.</p>
+    </aside>
+  </section>
+  <section class="lower">
+    <div class="box"><h3>TECHNICAL CHECKLIST</h3><div id="checks" class="checks">Loading indicators…</div></div>
+    <div class="box"><h3>RISK CALCULATOR</h3>
+      <div class="calc-grid">
+        <label>Account balance (USDT)<input id="balance" type="number" value="10" min="0" step="0.01"></label>
+        <label>Lot size (crypto units / Forex lots)<select id="lotSize"><option value="0.01" selected>0.01</option><option value="0.02">0.02</option></select></label>
+        <label>Entry trigger<select id="entryMode"><option value="zone" selected>Wait for entry zone</option><option value="exact">Wait for exact midpoint price</option></select></label>
+        
+      </div>
+      <div class="calc-results"><span>Estimated loss at SL <b id="riskAmount">—</b></span><span>Position size <b id="position">—</b></span><span>Quantity <b id="quantity">—</b></span></div>
+      <small class="muted">For Forex, 0.01 standard lot = 1,000 base units and 0.02 = 2,000; crypto lot values remain asset units. Forex risk/P&L is shown in the pair’s quote currency and is not converted to USD for non-USD quote currencies. Position value can exceed your $10 balance when leverage is used. Confirm broker contract size, margin, spread, fees and liquidation risk.</small>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body></html>
